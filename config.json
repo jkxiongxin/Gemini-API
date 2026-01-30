@@ -1,0 +1,12 @@
+{
+  "secure_1psid": "g.a0006AgxnRR7qZewPnepOiFyLe3aYnnOcS3TPBp_imwm_vF4DBoV4EZN2DRlD4CcMTG4qFlPswACgYKAZcSARQSFQHGX2Mi8HaL9FbiPyIZM3ctJWwImhoVAUF8yKp7HzDbUWBVFDj0tT5QpWnw0076",
+  "secure_1psidts": "sidts-CjEB7I_69F_aQ_te2WIQffzT_TbxEyU14pHrHdfyY2YLoqOu9LItPWUJyK_a35vrtnS3EAA",
+  "proxy": "http://localhost:10808",
+  "timeout": 300,
+  "auto_close": true,
+  "close_delay": 300,
+  "auto_refresh": true,
+  "refresh_interval": 599,
+  "cache_dir": "cache",
+  "base_url": "http://127.0.0.1:8003"
+}

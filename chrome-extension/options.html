@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini Cookie Pusher - 设置</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #1a73e8;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        .form-group input[type="text"],
+        .form-group input[type="number"],
+        .form-group input[type="url"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #1a73e8;
+        }
+        .form-row {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        .form-row .form-group {
+            flex: 1;
+        }
+        .switch-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+        }
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: 0.3s;
+            border-radius: 26px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background-color: #1a73e8;
+        }
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+        .switch-label {
+            font-weight: 500;
+            color: #333;
+        }
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+        .btn-primary {
+            background: #1a73e8;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #1557b0;
+        }
+        .btn-secondary {
+            background: #f1f3f4;
+            color: #333;
+        }
+        .btn-secondary:hover {
+            background: #e8eaeb;
+        }
+        .btn-danger {
+            background: #ea4335;
+            color: white;
+        }
+        .btn-danger:hover {
+            background: #c5221f;
+        }
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+        .list-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: #f9f9f9;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            gap: 10px;
+        }
+        .list-item .item-info {
+            flex: 1;
+        }
+        .list-item .item-name {
+            font-weight: 500;
+            color: #333;
+        }
+        .list-item .item-url {
+            font-size: 12px;
+            color: #666;
+            margin-top: 2px;
+            word-break: break-all;
+        }
+        .list-item .item-actions {
+            display: flex;
+            gap: 5px;
+        }
+        .add-form {
+            display: none;
+            padding: 15px;
+            background: #f0f7ff;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+        .add-form.show {
+            display: block;
+        }
+        .add-form .form-row {
+            margin-bottom: 10px;
+        }
+        .add-form .btn-group {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 30px;
+            color: #999;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+        .status-enabled {
+            background: #e6f4ea;
+            color: #1e8e3e;
+        }
+        .status-disabled {
+            background: #fce8e6;
+            color: #d93025;
+        }
+        .help-text {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 12px 20px;
+            background: #323232;
+            color: white;
+            border-radius: 4px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 1000;
+        }
+        .toast.show {
+            opacity: 1;
+        }
+        .toast.success {
+            background: #1e8e3e;
+        }
+        .toast.error {
+            background: #d93025;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚙️ Gemini Cookie Pusher 设置</h1>
+
+        <!-- 基础设置 -->
+        <div class="card">
+            <div class="card-title">基础设置</div>
+            <div class="form-group">
+                <div class="switch-container">
+                    <label class="switch">
+                        <input type="checkbox" id="enablePush">
+                        <span class="slider"></span>
+                    </label>
+                    <span class="switch-label">启用Cookie推送</span>
+                </div>
+                <p class="help-text">关闭后将停止所有定时推送任务</p>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="pushInterval">推送间隔（秒）</label>
+                    <input type="number" id="pushInterval" min="10" max="3600" value="60">
+                    <p class="help-text">建议设置60-300秒，过于频繁可能影响性能</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页面刷新设置 -->
+        <div class="card">
+            <div class="card-title">页面刷新设置</div>
+            <div class="form-group">
+                <div class="switch-container">
+                    <label class="switch">
+                        <input type="checkbox" id="enableRefresh">
+                        <span class="slider"></span>
+                    </label>
+                    <span class="switch-label">启用定时刷新Gemini页面</span>
+                </div>
+                <p class="help-text">定时刷新已打开的gemini.google.com页面，保持Cookie有效</p>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="refreshInterval">刷新间隔（秒）</label>
+                    <input type="number" id="refreshInterval" min="60" max="3600" value="300">
+                    <p class="help-text">建议设置300-600秒（5-10分钟），过于频繁可能影响使用</p>
+                </div>
+            </div>
+            <div class="form-group">
+                <button class="btn btn-secondary" id="refreshNowBtn">🔄 立即刷新所有Gemini页面</button>
+                <span id="lastRefreshInfo" style="margin-left: 10px; font-size: 12px; color: #666;"></span>
+            </div>
+        </div>
+
+        <!-- 重试设置 -->
+        <div class="card">
+            <div class="card-title">重试设置</div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="maxRetries">最大重试次数</label>
+                    <input type="number" id="maxRetries" min="0" max="10" value="3">
+                </div>
+                <div class="form-group">
+                    <label for="retryDelay">重试间隔（秒）</label>
+                    <input type="number" id="retryDelay" min="1" max="60" value="5">
+                    <p class="help-text">采用指数退避策略（5s, 10s, 20s...）</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 目标服务器 -->
+        <div class="card">
+            <div class="card-title">目标服务器</div>
+            <div id="serverAddForm" class="add-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="newServerName">服务器名称</label>
+                        <input type="text" id="newServerName" placeholder="例如：本地服务">
+                    </div>
+                    <div class="form-group">
+                        <label for="newServerUrl">服务器地址</label>
+                        <input type="url" id="newServerUrl" placeholder="例如：http://127.0.0.1:8003/v1/cookies">
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-secondary" id="cancelServerBtn">取消</button>
+                    <button class="btn btn-primary" id="addServerBtn">添加</button>
+                </div>
+            </div>
+            <div id="serverList"></div>
+            <button class="btn btn-secondary" id="showServerFormBtn">+ 添加服务器</button>
+        </div>
+
+        <!-- 账户管理 -->
+        <div class="card">
+            <div class="card-title">账户管理</div>
+            <p class="help-text" style="margin-bottom: 15px;">账户会在首次获取Cookie时自动创建，您可以为账户设置别名以便识别</p>
+            <div id="accountAddForm" class="add-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="newAccountId">账户ID</label>
+                        <input type="text" id="newAccountId" placeholder="唯一标识，如：account1">
+                    </div>
+                    <div class="form-group">
+                        <label for="newAccountName">账户名称</label>
+                        <input type="text" id="newAccountName" placeholder="显示名称，如：主账户">
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-secondary" id="cancelAccountBtn">取消</button>
+                    <button class="btn btn-primary" id="addAccountBtn">添加</button>
+                </div>
+            </div>
+            <div id="accountList"></div>
+            <button class="btn btn-secondary" id="showAccountFormBtn">+ 添加账户</button>
+        </div>
+
+        <!-- 操作按钮 -->
+        <div class="card">
+            <button class="btn btn-primary" id="saveConfigBtn">💾 保存设置</button>
+            <button class="btn btn-secondary" id="resetConfigBtn" style="margin-left: 10px;">🔄 重置默认</button>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="options.js"></script>
+</body>
+</html>

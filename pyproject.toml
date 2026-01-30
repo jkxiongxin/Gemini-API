@@ -24,7 +24,7 @@ dependencies = [
     "loguru~=0.7.3",
     "orjson~=3.11.1",
     "pydantic~=2.12.2",
-    "fastapi~=0.115.0",
+    "fastapi>=0.115,<0.129",
     "uvicorn~=0.34.0",
     "pillow~=10.4.0",
 ]

@@ -62,7 +62,7 @@
 
 ```bash
 # 克隆项目
-git clone https://github.com/HanaokaYuzu/Gemini-API.git
+git clone https://github.com/jkxiongxin/Gemini-API.git
 cd Gemini-API
 
 # 安装依赖

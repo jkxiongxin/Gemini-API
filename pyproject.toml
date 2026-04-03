@@ -26,7 +26,7 @@ dependencies = [
     "pydantic~=2.12.2",
     "fastapi~=0.115.0",
     "uvicorn~=0.34.0",
-    "pillow~=10.4.0",
+    "pillow>=10.4,<12.3",
 ]
 dynamic = ["version"]
 
